@@ -38,8 +38,8 @@ vi.mock("@/server/db/write", () => ({
 import {
   MAX_FUNDING_AMOUNT_CENTS,
   MIN_FUNDING_AMOUNT_CENTS,
-  POST as fundCampaign,
-} from "@/app/api/builder/campaigns/[id]/fund/route";
+} from "@/lib/funding";
+import { POST as fundCampaign } from "@/app/api/builder/campaigns/[id]/fund/route";
 import { POST as handleStripeWebhook } from "@/app/api/webhooks/stripe/route";
 
 const campaignId = "00000000-0000-4000-8000-000000000001";

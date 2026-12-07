@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -7,6 +8,39 @@ import { getShowcaseCreator } from "@/lib/showcase-creators";
 import { getCreatorById } from "@/server/db/read";
 
 type Props = { params: Promise<{ id: string }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { id } = await params;
+  const showcase = id.startsWith("example-")
+    ? getShowcaseCreator(id.replace(/^example-/, ""))
+    : undefined;
+  if (showcase) {
+    const title = `${showcase.displayName} — Example Creator Profile | SignalMatch`;
+    const description = `${showcase.bio.slice(0, 150)} (Illustrative creator profile on SignalMatch.)`;
+    return {
+      title,
+      description,
+      alternates: { canonical: `/explore/creators/${id}` },
+      openGraph: { title, description, url: `/explore/creators/${id}` },
+    };
+  }
+
+  const creator = await getCreatorById(id);
+  if (!creator) {
+    return { title: "Creator Not Found | SignalMatch" };
+  }
+
+  const title = `${creator.display_name} — Creator Profile | SignalMatch`;
+  const description =
+    (creator.bio as string | null)?.slice(0, 155) ||
+    `Explore ${creator.display_name}'s channels, niches, and audience fit on SignalMatch.`;
+  return {
+    title,
+    description,
+    alternates: { canonical: `/explore/creators/${id}` },
+    openGraph: { title, description, url: `/explore/creators/${id}` },
+  };
+}
 
 export default async function CreatorDetailPage({ params }: Props) {
   const { id } = await params;

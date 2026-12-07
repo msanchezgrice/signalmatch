@@ -594,7 +594,7 @@ function ConsentControl({
       <button
         type="button"
         onClick={onOpen}
-        className="border-border bg-background/95 text-foreground hover:bg-muted fixed bottom-3 left-3 z-50 rounded-full border px-3 py-2 text-xs font-medium shadow-lg backdrop-blur"
+        className="fixed right-3 bottom-3 z-50 rounded-full border border-white/15 bg-zinc-950/85 px-2.5 py-1 text-[11px] font-medium text-zinc-200 shadow-lg backdrop-blur transition hover:bg-zinc-900"
       >
         Privacy choices
       </button>
@@ -605,20 +605,20 @@ function ConsentControl({
     <section
       aria-label="Privacy choices"
       aria-live="polite"
-      className="border-border bg-background/95 text-foreground fixed inset-x-3 bottom-3 z-50 mx-auto max-w-2xl rounded-2xl border p-5 shadow-2xl backdrop-blur md:p-6"
+      className="fixed right-3 bottom-3 left-3 z-50 rounded-xl border border-white/15 bg-zinc-950/95 p-3.5 text-zinc-100 shadow-2xl backdrop-blur sm:left-auto sm:w-full sm:max-w-sm"
     >
-      <h2 className="text-lg font-semibold">Your privacy choices</h2>
-      <p className="text-muted-foreground mt-2 text-sm leading-6">
-        Essential storage keeps SignalMatch working. With your permission,
-        analytics helps us improve the product and marketing tags measure
-        campaign performance.
+      <div className="flex items-start justify-between gap-2">
+        <h2 className="text-sm font-semibold text-white">Privacy choices</h2>
+      </div>
+      <p className="mt-1 text-xs leading-5 text-zinc-300">
+        Essential storage keeps SignalMatch working. Allow optional analytics and campaign measurement?
       </p>
       {customizing ? (
-        <div className="mt-4 grid gap-3">
-          <label className="border-border flex items-center justify-between gap-4 rounded-xl border p-3 text-sm">
+        <div className="mt-3 grid gap-2">
+          <label className="flex items-center justify-between gap-3 rounded-lg border border-white/15 bg-white/5 p-2.5 text-xs">
             <span>
-              <strong className="block">Product analytics</strong>
-              <span className="text-muted-foreground">
+              <strong className="block text-white">Product analytics</strong>
+              <span className="text-zinc-400">
                 PostHog and Google Analytics
               </span>
             </span>
@@ -626,13 +626,13 @@ function ConsentControl({
               type="checkbox"
               checked={analytics}
               onChange={(event) => setAnalytics(event.target.checked)}
-              className="accent-primary size-4"
+              className="accent-violet-500 size-4"
             />
           </label>
-          <label className="border-border flex items-center justify-between gap-4 rounded-xl border p-3 text-sm">
+          <label className="flex items-center justify-between gap-3 rounded-lg border border-white/15 bg-white/5 p-2.5 text-xs">
             <span>
-              <strong className="block">Advertising measurement</strong>
-              <span className="text-muted-foreground">
+              <strong className="block text-white">Advertising measurement</strong>
+              <span className="text-zinc-400">
                 Google Ads, Tag Manager, and Meta Pixel
               </span>
             </span>
@@ -640,17 +640,17 @@ function ConsentControl({
               type="checkbox"
               checked={marketing}
               onChange={(event) => setMarketing(event.target.checked)}
-              className="accent-primary size-4"
+              className="accent-violet-500 size-4"
             />
           </label>
         </div>
       ) : null}
-      <div className="mt-5 flex flex-wrap gap-2">
+      <div className="mt-3 flex flex-wrap items-center gap-2">
         {customizing ? (
           <button
             type="button"
             onClick={() => onSave(analytics, marketing)}
-            className="bg-primary text-primary-foreground rounded-lg px-4 py-2 text-sm font-medium"
+            className="rounded-lg bg-violet-600 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-violet-500"
           >
             Save choices
           </button>
@@ -659,21 +659,21 @@ function ConsentControl({
             <button
               type="button"
               onClick={() => onSave(true, true)}
-              className="bg-primary text-primary-foreground rounded-lg px-4 py-2 text-sm font-medium"
+              className="rounded-lg bg-violet-600 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-violet-500"
             >
               Accept all
             </button>
             <button
               type="button"
               onClick={() => onSave(false, false)}
-              className="border-border hover:bg-muted rounded-lg border px-4 py-2 text-sm font-medium"
+              className="rounded-lg border border-white/20 px-3 py-1.5 text-xs font-medium text-zinc-200 transition hover:bg-white/10"
             >
               Reject optional
             </button>
             <button
               type="button"
               onClick={() => setCustomizing(true)}
-              className="text-muted-foreground hover:bg-muted rounded-lg px-4 py-2 text-sm font-medium"
+              className="rounded-lg px-2.5 py-1.5 text-xs font-medium text-zinc-400 transition hover:bg-white/10 hover:text-white"
             >
               Customize
             </button>

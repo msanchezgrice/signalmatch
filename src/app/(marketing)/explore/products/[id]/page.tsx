@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowUpRight, BadgeCheck, ExternalLink, ShieldCheck } from "lucide-react";
@@ -6,6 +7,29 @@ import { Button } from "@/components/ui/button";
 import { getPublicCampaignsByProductId, getPublicProductById } from "@/server/db/read";
 
 type Props = { params: Promise<{ id: string }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { id } = await params;
+  const [product, campaigns] = await Promise.all([
+    getPublicProductById(id),
+    getPublicCampaignsByProductId(id),
+  ]);
+
+  if (!product || campaigns.length === 0) {
+    return { title: "Product Not Found | SignalMatch" };
+  }
+
+  const title = `${product.name} — Verified Product & Creator Campaigns | SignalMatch`;
+  const description =
+    (product.description || product.website_description || "").slice(0, 155) ||
+    `Review ${product.name}'s verified website and active CPA creator campaigns on SignalMatch.`;
+  return {
+    title,
+    description,
+    alternates: { canonical: `/explore/products/${id}` },
+    openGraph: { title, description, url: `/explore/products/${id}` },
+  };
+}
 
 export default async function ProductProfilePage({ params }: Props) {
   const { id } = await params;
