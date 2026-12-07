@@ -1,0 +1,2 @@
+export const MIN_FUNDING_AMOUNT_CENTS = 500;
+export const MAX_FUNDING_AMOUNT_CENTS = 5_000_000;

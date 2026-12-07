@@ -3,7 +3,6 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useMemo, useState } from "react";
-import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 
 import styles from "./creators-exact.module.css";
@@ -109,7 +108,6 @@ const faqs = [
 ];
 
 export default function CreatorsPage() {
-  const router = useRouter();
   const [platform, setPlatform] = useState<AnalyzerPlatform>("li");
   const [profileInput, setProfileInput] = useState("");
   const [isAnalyzing, setIsAnalyzing] = useState(false);
@@ -162,7 +160,9 @@ export default function CreatorsPage() {
           platform: platform === "li" ? "linkedin" : "x",
         }),
       });
-      const json = (await res.json()) as AnalyzerResponse & { ok?: boolean; error?: string };
+      const json = (await res.json().catch(() => null)) as
+        | (AnalyzerResponse & { ok?: boolean; error?: string })
+        | null;
 
       if (!res.ok || !json?.prefill) {
         throw new Error(json?.error || "Could not analyze profile");
@@ -175,10 +175,6 @@ export default function CreatorsPage() {
     } finally {
       setIsAnalyzing(false);
     }
-  }
-
-  function handleJoin() {
-    router.push("/creators/sign-up");
   }
 
   return (
@@ -203,9 +199,13 @@ export default function CreatorsPage() {
           <Link href="/" className={`${styles.btn} ${styles.btnGhost}`}>
             For builders
           </Link>
-          <button className={`${styles.btn} ${styles.btnCreator}`} onClick={handleJoin}>
+          <Link
+            href="/creators/sign-up"
+            className={`${styles.btn} ${styles.btnCreator}`}
+            data-agent-action="sign-up-creator"
+          >
             Create creator account →
-          </button>
+          </Link>
         </div>
       </nav>
 
@@ -227,9 +227,13 @@ export default function CreatorsPage() {
         </p>
 
         <div className={styles.heroCta}>
-          <button className={`${styles.btn} ${styles.btnCreator} ${styles.btnLg}`} onClick={handleJoin}>
+          <Link
+            href="/creators/sign-up"
+            className={`${styles.btn} ${styles.btnCreator} ${styles.btnLg}`}
+            data-agent-action="sign-up-creator"
+          >
             Create creator account
-          </button>
+          </Link>
           <Link href="/explore/campaigns" className={`${styles.btn} ${styles.btnGhost} ${styles.btnLg}`}>
             Browse campaigns
           </Link>
@@ -458,9 +462,13 @@ export default function CreatorsPage() {
           </h2>
           <p className={styles.finalCtaSub}>Join the public beta, review the campaign terms, and promote only products that genuinely fit your audience.</p>
           <div className={styles.finalCtaActions}>
-            <button className={`${styles.btn} ${styles.btnCreator} ${styles.btnLg}`} onClick={handleJoin}>
+            <Link
+              href="/creators/sign-up"
+              className={`${styles.btn} ${styles.btnCreator} ${styles.btnLg}`}
+              data-agent-action="sign-up-creator"
+            >
               Create your creator account
-            </button>
+            </Link>
             <Link href="/explore/campaigns" className={`${styles.btn} ${styles.btnGhost} ${styles.btnLg}`}>
               Browse campaigns first
             </Link>

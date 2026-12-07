@@ -187,7 +187,7 @@ export function CreatorSignupHappyPath({
           platform: inferred.analysisPlatform,
         }),
       });
-      const json = await res.json();
+      const json = await res.json().catch(() => null);
 
       if (!res.ok || !json?.prefill) {
         throw new Error(json?.error || "Could not scrape this profile.");
@@ -310,7 +310,7 @@ export function CreatorSignupHappyPath({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(draftPayload),
       });
-      const json = await res.json();
+      const json = await res.json().catch(() => null);
 
       if (!res.ok) {
         throw new Error(json?.error || "Could not save onboarding draft.");

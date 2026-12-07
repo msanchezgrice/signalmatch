@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowUpRight, BadgeCheck, Building2, ExternalLink, ShieldCheck } from "lucide-react";
@@ -7,6 +8,37 @@ import { getShowcaseCampaign } from "@/lib/showcase-campaigns";
 import { getPublicCampaignById, getPublicCampaignsByProductId } from "@/server/db/read";
 
 type Props = { params: Promise<{ id: string }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { id } = await params;
+  const showcase = getShowcaseCampaign(id);
+  if (showcase) {
+    const title = `${showcase.productName} Example CPA Campaign | SignalMatch`;
+    const description = `${showcase.title} — illustrative creator partnership example ($${(showcase.cpaAmountCents / 100).toFixed(0)} CPA).`;
+    return {
+      title,
+      description,
+      alternates: { canonical: `/explore/campaigns/${id}` },
+      openGraph: { title, description, url: `/explore/campaigns/${id}` },
+    };
+  }
+
+  const campaign = await getPublicCampaignById(id);
+  if (!campaign) {
+    return { title: "Campaign Not Found | SignalMatch" };
+  }
+
+  const title = `${campaign.product_name}: ${campaign.title} | SignalMatch`;
+  const description =
+    campaign.brief?.slice(0, 155) ||
+    `Earn $${(campaign.cpa_amount_cents / 100).toFixed(0)} per approved outcome promoting ${campaign.product_name} on SignalMatch.`;
+  return {
+    title,
+    description,
+    alternates: { canonical: `/explore/campaigns/${id}` },
+    openGraph: { title, description, url: `/explore/campaigns/${id}` },
+  };
+}
 
 function conversionLabel(type: string) {
   if (type === "activation") {

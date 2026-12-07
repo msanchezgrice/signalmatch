@@ -1,5 +1,6 @@
 import "server-only";
 
+import { isUuid } from "@/lib/utils";
 import { sql } from "@/server/db";
 import type {
   CampaignDirectoryItem,
@@ -136,6 +137,10 @@ export async function getCreatorDirectory(filters: DirectoryFilters) {
 }
 
 export async function getCreatorById(id: string) {
+  if (!isUuid(id)) {
+    return null;
+  }
+
   const { rows } = await sql(
     `select
        cp.id,
@@ -229,6 +234,10 @@ export async function getCampaignDirectory(filters: CampaignFilters) {
 }
 
 export async function getCampaignById(campaignId: string) {
+  if (!isUuid(campaignId)) {
+    return null;
+  }
+
   const { rows } = await sql(
     `select c.*, p.name as product_name, p.url as product_url, p.owner_user_id,
             p.description as product_description,
@@ -249,6 +258,10 @@ export async function getCampaignById(campaignId: string) {
 }
 
 export async function getPublicCampaignById(campaignId: string) {
+  if (!isUuid(campaignId)) {
+    return null;
+  }
+
   const { rows } = await sql(
     `select
        c.id,
@@ -332,6 +345,10 @@ export async function getProductDirectory(input?: {
 }
 
 export async function getPublicProductById(productId: string) {
+  if (!isUuid(productId)) {
+    return null;
+  }
+
   const { rows } = await sql(
     `select
        p.id as product_id,
@@ -363,6 +380,10 @@ export async function getPublicProductById(productId: string) {
 }
 
 export async function getPublicCampaignsByProductId(productId: string) {
+  if (!isUuid(productId)) {
+    return [];
+  }
+
   const { rows } = await sql<CampaignDirectoryItem>(
     `select
        c.id as campaign_id,

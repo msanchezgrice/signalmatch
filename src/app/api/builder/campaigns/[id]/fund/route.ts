@@ -1,12 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
 
+import {
+  MAX_FUNDING_AMOUNT_CENTS,
+  MIN_FUNDING_AMOUNT_CENTS,
+} from "@/lib/funding";
 import { env } from "@/server/env";
 import { sql } from "@/server/db";
 import { requireBuilder } from "@/server/auth";
 import { stripe } from "@/server/stripe";
-
-export const MIN_FUNDING_AMOUNT_CENTS = 500;
-export const MAX_FUNDING_AMOUNT_CENTS = 5_000_000;
 
 const IDEMPOTENCY_TOKEN_PATTERN = /^[A-Za-z0-9_-]{16,128}$/;
 const STRIPE_CHECKOUT_INTEGRATION_IDENTIFIER = "signalmatch_funding_qxkdrmpt";

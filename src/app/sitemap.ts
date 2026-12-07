@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { editorialPosts } from "@/lib/editorial";
 const site = "https://www.signalmatch.me";
 export default function sitemap(): MetadataRoute.Sitemap {
-  const updated = new Date("2026-07-15T00:00:00Z");
+  const updated = new Date("2026-12-07T00:00:00Z");
   return [
     {
       url: site,
@@ -22,14 +22,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.9,
     },
-    ...["builders", "creators", "explore/products", "explore/campaigns", "explore/creators"].map(
-      (path) => ({
-        url: `${site}/${path}`,
-        lastModified: updated,
-        changeFrequency: "daily" as const,
-        priority: 0.75,
-      }),
-    ),
+    ...[
+      "builders",
+      "creators",
+      "creators/success-stories",
+      "explore/products",
+      "explore/campaigns",
+      "explore/creators",
+    ].map((path) => ({
+      url: `${site}/${path}`,
+      lastModified: updated,
+      changeFrequency: "daily" as const,
+      priority: 0.75,
+    })),
     ...editorialPosts.map((post) => ({
       url: `${site}/resources/${post.slug}`,
       lastModified: new Date(post.updatedAt),
