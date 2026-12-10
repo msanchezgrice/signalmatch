@@ -213,7 +213,7 @@ export default function PrivacyPage() {
           </p>
           <p>
             To make a privacy request, email{" "}
-            <a href="mailto:msanchezgrice@gmail.com">msanchezgrice@gmail.com</a>
+            <a href="mailto:support@signalmatch.me">support@signalmatch.me</a>
             with “SignalMatch privacy” in the subject. We will not discriminate
             against you for exercising an applicable privacy right.
           </p>
@@ -234,7 +234,7 @@ export default function PrivacyPage() {
             legal requirements change. We will change the review date and
             provide additional notice when a material change requires it.
             Questions, complaints, or requests can be sent to{" "}
-            <a href="mailto:msanchezgrice@gmail.com">msanchezgrice@gmail.com</a>
+            <a href="mailto:support@signalmatch.me">support@signalmatch.me</a>
             . This policy is intended as a clear operational disclosure and
             should be reviewed by qualified counsel before commercial launch.
           </p>

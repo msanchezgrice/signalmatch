@@ -25,7 +25,7 @@ export default function ContactPage() {
           <h1>Tell us what you are trying to launch or resolve.</h1>
           <p>
             Email{" "}
-            <a href="mailto:msanchezgrice@gmail.com">msanchezgrice@gmail.com</a>{" "}
+            <a href="mailto:support@signalmatch.me">support@signalmatch.me</a>{" "}
             and include “SignalMatch” plus the topic in the subject line. Do not
             send passwords, payment credentials, government identifiers, private
             customer records, or other unnecessary sensitive information.

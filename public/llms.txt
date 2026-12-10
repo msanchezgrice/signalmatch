@@ -9,7 +9,7 @@
 - [For creators](https://www.signalmatch.me/creators): How creators browse campaigns and get paid per verified conversion.
 - [Creator success stories](https://www.signalmatch.me/creators/success-stories): Case studies from creators.
 - [About](https://www.signalmatch.me/about): About the product and team.
-- [Contact](https://www.signalmatch.me/contact): Contact page (email: msanchezgrice@gmail.com).
+- [Contact](https://www.signalmatch.me/contact): Contact page (email: support@signalmatch.me).
 
 ## Directories (public, read-only)
 

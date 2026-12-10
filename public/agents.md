@@ -44,4 +44,4 @@ SignalMatch (https://www.signalmatch.me) is a builder-first marketplace for CPA-
 
 ## Contact
 
-Questions: msanchezgrice@gmail.com (also listed on `/contact`).
+Questions: support@signalmatch.me (also listed on `/contact`).

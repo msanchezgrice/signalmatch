@@ -102,6 +102,13 @@ export function useAnalytics() {
   return value;
 }
 
+const DEFAULT_US_CONSENT: ConsentPreferences = {
+  analytics: true,
+  marketing: true,
+  updatedAt: "",
+  version: 1,
+};
+
 export function AnalyticsProvider({
   children,
   config,
@@ -109,7 +116,6 @@ export function AnalyticsProvider({
   children: React.ReactNode;
   config: AnalyticsConfig;
 }) {
-  const [preferencesOpen, setPreferencesOpen] = useState(false);
   const [posthogQueue] = useState(() =>
     createDispatchQueue<QueuedAnalyticsEvent>(),
   );
@@ -126,7 +132,7 @@ export function AnalyticsProvider({
     () => null,
   );
   const consent = useMemo(
-    () => parseConsentPreferences(consentSnapshot),
+    () => parseConsentPreferences(consentSnapshot) ?? DEFAULT_US_CONSENT,
     [consentSnapshot],
   );
   const hydrated = useSyncExternalStore(
@@ -255,15 +261,15 @@ export function AnalyticsProvider({
   }, [consent, googleAdsQueue, googleAnalyticsQueue, metaQueue]);
 
   useEffect(() => {
-    if (!hydrated || consent) {
+    if (!hydrated) {
       return;
     }
 
     window.gtag?.("consent", "default", {
-      analytics_storage: "denied",
-      ad_storage: "denied",
-      ad_user_data: "denied",
-      ad_personalization: "denied",
+      analytics_storage: consent.analytics ? "granted" : "denied",
+      ad_storage: consent.marketing ? "granted" : "denied",
+      ad_user_data: consent.marketing ? "granted" : "denied",
+      ad_personalization: consent.marketing ? "granted" : "denied",
     });
   }, [consent, hydrated]);
 
@@ -274,7 +280,6 @@ export function AnalyticsProvider({
       serializeConsentPreferences(next),
     );
     window.dispatchEvent(new Event(CONSENT_CHANGE_EVENT));
-    setPreferencesOpen(false);
 
     window.gtag?.("consent", "update", {
       analytics_storage: analytics ? "granted" : "denied",
@@ -352,7 +357,7 @@ export function AnalyticsProvider({
     () => ({
       consent,
       capture,
-      openPreferences: () => setPreferencesOpen(true),
+      openPreferences: () => {},
       saveConsent,
     }),
     [capture, consent, saveConsent],
@@ -380,15 +385,6 @@ export function AnalyticsProvider({
         <AnalyticsRouteTracker />
         <ClerkAnalyticsIdentity />
         {children}
-        {hydrated ? (
-          <ConsentControl
-            key={`${consent?.updatedAt ?? "unset"}-${preferencesOpen ? "open" : "closed"}`}
-            consent={consent}
-            open={preferencesOpen || consent === null}
-            onOpen={() => setPreferencesOpen(true)}
-            onSave={saveConsent}
-          />
-        ) : null}
       </PostHogProvider>
     </AnalyticsContext.Provider>
   );
@@ -571,115 +567,5 @@ t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}
 fbq('consent', 'grant');fbq('init', '${id}');
 window.dispatchEvent(new Event('${META_PIXEL_READY_EVENT}'));`}
     </Script>
-  );
-}
-
-function ConsentControl({
-  consent,
-  open,
-  onOpen,
-  onSave,
-}: {
-  consent: ConsentPreferences | null;
-  open: boolean;
-  onOpen: () => void;
-  onSave: (analytics: boolean, marketing: boolean) => void;
-}) {
-  const [customizing, setCustomizing] = useState(false);
-  const [analytics, setAnalytics] = useState(consent?.analytics ?? false);
-  const [marketing, setMarketing] = useState(consent?.marketing ?? false);
-
-  if (!open) {
-    return (
-      <button
-        type="button"
-        onClick={onOpen}
-        className="fixed right-3 bottom-3 z-50 rounded-full border border-white/15 bg-zinc-950/85 px-2.5 py-1 text-[11px] font-medium text-zinc-200 shadow-lg backdrop-blur transition hover:bg-zinc-900"
-      >
-        Privacy choices
-      </button>
-    );
-  }
-
-  return (
-    <section
-      aria-label="Privacy choices"
-      aria-live="polite"
-      className="fixed right-3 bottom-3 left-3 z-50 rounded-xl border border-white/15 bg-zinc-950/95 p-3.5 text-zinc-100 shadow-2xl backdrop-blur sm:left-auto sm:w-full sm:max-w-sm"
-    >
-      <div className="flex items-start justify-between gap-2">
-        <h2 className="text-sm font-semibold text-white">Privacy choices</h2>
-      </div>
-      <p className="mt-1 text-xs leading-5 text-zinc-300">
-        Essential storage keeps SignalMatch working. Allow optional analytics and campaign measurement?
-      </p>
-      {customizing ? (
-        <div className="mt-3 grid gap-2">
-          <label className="flex items-center justify-between gap-3 rounded-lg border border-white/15 bg-white/5 p-2.5 text-xs">
-            <span>
-              <strong className="block text-white">Product analytics</strong>
-              <span className="text-zinc-400">
-                PostHog and Google Analytics
-              </span>
-            </span>
-            <input
-              type="checkbox"
-              checked={analytics}
-              onChange={(event) => setAnalytics(event.target.checked)}
-              className="accent-violet-500 size-4"
-            />
-          </label>
-          <label className="flex items-center justify-between gap-3 rounded-lg border border-white/15 bg-white/5 p-2.5 text-xs">
-            <span>
-              <strong className="block text-white">Advertising measurement</strong>
-              <span className="text-zinc-400">
-                Google Ads, Tag Manager, and Meta Pixel
-              </span>
-            </span>
-            <input
-              type="checkbox"
-              checked={marketing}
-              onChange={(event) => setMarketing(event.target.checked)}
-              className="accent-violet-500 size-4"
-            />
-          </label>
-        </div>
-      ) : null}
-      <div className="mt-3 flex flex-wrap items-center gap-2">
-        {customizing ? (
-          <button
-            type="button"
-            onClick={() => onSave(analytics, marketing)}
-            className="rounded-lg bg-violet-600 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-violet-500"
-          >
-            Save choices
-          </button>
-        ) : (
-          <>
-            <button
-              type="button"
-              onClick={() => onSave(true, true)}
-              className="rounded-lg bg-violet-600 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-violet-500"
-            >
-              Accept all
-            </button>
-            <button
-              type="button"
-              onClick={() => onSave(false, false)}
-              className="rounded-lg border border-white/20 px-3 py-1.5 text-xs font-medium text-zinc-200 transition hover:bg-white/10"
-            >
-              Reject optional
-            </button>
-            <button
-              type="button"
-              onClick={() => setCustomizing(true)}
-              className="rounded-lg px-2.5 py-1.5 text-xs font-medium text-zinc-400 transition hover:bg-white/10 hover:text-white"
-            >
-              Customize
-            </button>
-          </>
-        )}
-      </div>
-    </section>
   );
 }

@@ -3,7 +3,7 @@
   "description": "Builder-first marketplace for CPA-based creator campaigns. Builders define conversion events, set CPA rates and budgets, and approve each conversion before payout; creators earn per verified outcome.",
   "url": "https://www.signalmatch.me",
   "version": "1.0.0",
-  "contact": "msanchezgrice@gmail.com",
+  "contact": "support@signalmatch.me",
   "docs": {
     "llms_txt": "https://www.signalmatch.me/llms.txt",
     "agents_md": "https://www.signalmatch.me/agents.md",

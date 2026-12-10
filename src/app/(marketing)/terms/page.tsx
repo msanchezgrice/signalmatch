@@ -45,9 +45,9 @@ export default function TermsPage() {
             information, keep credentials secure, and promptly update account
             and payment details. You are responsible for activity under your
             account and for users you authorize. Notify us at
-            <a href="mailto:msanchezgrice@gmail.com">
+            <a href="mailto:support@signalmatch.me">
               {" "}
-              msanchezgrice@gmail.com
+              support@signalmatch.me
             </a>{" "}
             if you suspect unauthorized access.
           </p>
@@ -305,7 +305,7 @@ export default function TermsPage() {
             Continued use after the effective date means you accept the updated
             terms to the extent permitted by law. Questions, notices, and
             support requests may be sent to{" "}
-            <a href="mailto:msanchezgrice@gmail.com">msanchezgrice@gmail.com</a>
+            <a href="mailto:support@signalmatch.me">support@signalmatch.me</a>
             . A final legal entity name, business address, governing-law
             provision, and dispute forum must be added after counsel confirms
             the operating structure.

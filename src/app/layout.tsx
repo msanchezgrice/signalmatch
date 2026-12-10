@@ -21,7 +21,7 @@ const jsonLd = {
       name: "SignalMatch",
       url: siteUrl,
       logo: `${siteUrl}/brand/signalmatch-mark.png`,
-      email: "msanchezgrice@gmail.com",
+      email: "support@signalmatch.me",
       description:
         "Builder-first marketplace for CPA-based creator campaigns. Builders define a conversion event, set a CPA rate and budget, and pay only for approved conversions.",
     },
